@@ -10,7 +10,9 @@ const LINKS = [
   { href: "/labs/lab3", id: "wd-lab3-link", label: "Lab 3", match: (p: string) => p.includes("/lab3") },
   { href: "/labs/lab4", id: "wd-lab4-link", label: "Lab 4", match: (p: string) => p.includes("/lab4") },
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
-  { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
+  { href: "https://github.com/aidanwls/webdev-client/", id: "wd-github", label: "Next.js Repo", match: () => false},
+  { href: "https://github.com/aidanwls/webdev-server/", id: "wd-github-node", label: "Node Repo", match: () => false},
+  { href: "https://webdev-server-nyjv.onrender.com/", id: "wd-render-url", label: "Render root", match: () => false},
 ] as const;
 
 const activeStyle = {
