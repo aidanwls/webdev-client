@@ -14,12 +14,21 @@ export const isEnrolled = (
 
 type EnrollmentsStore = {
   enrollments: Enrollment[];
+  setEnrollments: (enrollments: Enrollment[]) => void;
+  addEnrollment: (enrollment: Enrollment) => void;
   enroll: (userId: string, courseId: string) => void;
   unenroll: (userId: string, courseId: string) => void;
 };
 
 export const useEnrollmentsStore = create<EnrollmentsStore>((set) => ({
   enrollments: enrollmentsJson,
+  setEnrollments: (enrollments) => set({ enrollments }),
+  addEnrollment: (enrollment) =>
+    set((state) =>
+      isEnrolled(state.enrollments, enrollment.user, enrollment.course)
+        ? state
+        : { enrollments: [...state.enrollments, enrollment] },
+    ),
   enroll: (userId, courseId) =>
     set((state) =>
       isEnrolled(state.enrollments, userId, courseId)

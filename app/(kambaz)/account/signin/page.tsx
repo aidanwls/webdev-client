@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import * as db from "../../database";
+import * as client from "../client";
 import { useAccountContext } from "../AccountContext";
 
 export default function Signin() {
@@ -14,12 +14,8 @@ export default function Signin() {
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
-  const signin = () => {
-    const user = db.users.find(
-      (u) =>
-        u.username === credentials.username &&
-        u.password === credentials.password,
-    );
+  const signin = async () => {
+    const user = await client.signin(credentials);
     if (!user) return;
     setCurrentUser(user);
     router.push("/dashboard");
@@ -32,18 +28,14 @@ export default function Signin() {
         placeholder="username"
         id="wd-username"
         value={credentials.username}
-        onChange={(e) =>
-          setCredentials({ ...credentials, username: e.target.value })
-        }
+        onChange={(e) => setCredentials({ ...credentials, username: e.target.value })}
       />
       <input
         placeholder="password"
         type="password"
         id="wd-password"
         value={credentials.password}
-        onChange={(e) =>
-          setCredentials({ ...credentials, password: e.target.value })
-        }
+        onChange={(e) => setCredentials({ ...credentials, password: e.target.value })}
       />
       <button type="button" onClick={signin} id="wd-signin-btn">
         Sign in

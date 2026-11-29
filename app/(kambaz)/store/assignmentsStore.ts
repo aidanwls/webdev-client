@@ -23,9 +23,8 @@ const emptyAssignment: Assignment = {
 
 type AssignmentsStore = {
   assignments: Assignment[];
-  addAssignment: (
-    assignment: Partial<Assignment> & Pick<Assignment, "course">,
-  ) => void;
+  setAssignments: (assignments: Assignment[]) => void;
+  addAssignment: (assignment: Assignment) => void;
   deleteAssignment: (assignmentId: string) => void;
   updateAssignment: (assignment: Assignment) => void;
   getAssignment: (assignmentId: string) => Assignment | undefined;
@@ -33,12 +32,10 @@ type AssignmentsStore = {
 
 export const useAssignmentsStore = create<AssignmentsStore>((set, get) => ({
   assignments: assignmentsJson,
+  setAssignments: (assignments) => set({ assignments }),
   addAssignment: (assignment) =>
     set((state) => ({
-      assignments: [
-        ...state.assignments,
-        { ...emptyAssignment, ...assignment, _id: crypto.randomUUID() },
-      ],
+      assignments: [...state.assignments, assignment],
     })),
   deleteAssignment: (assignmentId) =>
     set((state) => ({

@@ -1,21 +1,29 @@
 import Link from "next/link";
 import Image from "next/image";
-import { useCoursesStore, type Course } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
 import { isEnrolled, useEnrollmentsStore } from "../store/enrollmentsStore";
+import * as enrollmentsClient from "../enrollments/client";
 
 export default function CourseCard({
   course,
   onEdit,
+  onDelete,
 }: {
-  course: Course;
+  course: { _id: string; name: string; description: string; image: string };
   onEdit: () => void;
+  onDelete: () => void;
 }) {
-  const deleteCourse = useCoursesStore((state) => state.deleteCourse);
   const { currentUser } = useAccountContext();
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
-  const enroll = useEnrollmentsStore((state) => state.enroll);
+  const addEnrollment = useEnrollmentsStore((state) => state.addEnrollment);
   const unenroll = useEnrollmentsStore((state) => state.unenroll);
+  const onEnroll = async (userId: string) => {
+    addEnrollment(await enrollmentsClient.enrollIntoCourse(userId, course._id));
+  };
+  const onUnenroll = async (userId: string) => {
+    await enrollmentsClient.unenrollFromCourse(userId, course._id);
+    unenroll(userId, course._id);
+  };
   const enrolled =
     !!currentUser && isEnrolled(enrollments, currentUser._id, course._id);
   return (
@@ -64,7 +72,7 @@ export default function CourseCard({
             className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
             onClick={(event) => {
               event.preventDefault();
-              deleteCourse(course._id);
+              onDelete();
             }}
           >
             Delete
@@ -77,7 +85,7 @@ export default function CourseCard({
                 className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
                 onClick={(event) => {
                   event.preventDefault();
-                  unenroll(currentUser._id, course._id);
+                  onUnenroll(currentUser._id);
                 }}
               >
                 Unenroll
@@ -89,7 +97,7 @@ export default function CourseCard({
                 className="ms-2 inline-flex items-center justify-center rounded bg-green-600 px-3 py-1.5 text-sm font-medium text-white"
                 onClick={(event) => {
                   event.preventDefault();
-                  enroll(currentUser._id, course._id);
+                  onEnroll(currentUser._id);
                 }}
               >
                 Enroll
