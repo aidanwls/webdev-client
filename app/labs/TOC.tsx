@@ -14,7 +14,7 @@ const LINKS = [
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://github.com/aidanwls/webdev-client/", id: "wd-github", label: "Next.js Repo", match: () => false},
   { href: "https://github.com/aidanwls/webdev-server/", id: "wd-github-node", label: "Node Repo", match: () => false},
-  { href: "https://webdev-server-nyjv.onrender.com/", id: "wd-render-url", label: "Render root", match: () => false},
+  { href: "https://webdev-server-ch6-odw3.onrender.com/", id: "wd-render-url", label: "Render root", match: () => false},
 ] as const;
 
 const activeStyle = {

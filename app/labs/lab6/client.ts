@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
-const LAB6_API = `${HTTP_SERVER}/api/lab6`;
+const LAB6_API = `${HTTP_SERVER}/lab6`;
 const TODOS_API = `${LAB6_API}/todos`;
 const USERS_API = `${HTTP_SERVER}/api/users`;
 
@@ -29,7 +29,7 @@ export type LabUser = {
 };
 
 export const fetchConnectionStatus = async (): Promise<ConnectionStatus> => {
-  const { data } = await axios.get(`${LAB6_API}/connection`);
+  const { data } = await axios.get(`${LAB6_API}/status`);
   return data;
 };
 

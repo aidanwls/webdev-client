@@ -20,10 +20,7 @@ export const findMyCourses = async () => {
   return data;
 };
 export const createCourse = async (course: unknown) => {
-  const { data } = await axiosWithCredentials.post(
-    `${USERS_API}/current/courses`,
-    course,
-  );
+  const { data } = await axiosWithCredentials.post(COURSES_API, course);
   return data;
 };
 export const deleteCourse = async (courseId: string) => {
