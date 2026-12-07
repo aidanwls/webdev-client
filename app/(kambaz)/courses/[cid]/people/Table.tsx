@@ -22,7 +22,7 @@ export default function PeopleTable({
           uid={showUserId}
           onClose={() => {
             setShowDetails(false);
-            fetchUsers();
+            fetchUsers?.();
           }}
         />
       )}
